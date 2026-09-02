@@ -12,4 +12,3 @@ def vista_pagina_acercade(request):
         'edad': '26'
     }
     return render(request, 'paginas/acercade.html', contexto)
-    
