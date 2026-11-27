@@ -1,6 +1,11 @@
 <h1>Pagina Acerca de...</h1>
 
 <p>Hola mi nombre es {{ nombre }}, y mi edad aproximada es {{ edad }}.</p>
+{% if edad >= 18 %}
+  <p>Soy mayor de edad.</p>
+{% else %}
+  <p>Soy menor de edad.</p>
+{% endif %}
 
 <p>Esta es la nueva pagina potenciada por plantillas (templates).</p>
 
