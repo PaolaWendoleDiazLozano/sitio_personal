@@ -1,3 +1,8 @@
+{% extends "base.html" %}
+
+{% block titulo %}Acerca de{% endblock titulo %}
+
+{% block contenido %}
 <h1>Pagina Acerca de...</h1>
 
 <p>Hola mi nombre es {{ nombre }}, y mi edad aproximada es {{ edad }}.</p>
@@ -12,4 +17,4 @@
 {% comment %}
 Esto es solo un comentario. No debería aparecer en la pagina web.
 {% endcomment %}
-
+{% endblock contenido %}

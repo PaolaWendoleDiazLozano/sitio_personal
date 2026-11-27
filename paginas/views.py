@@ -1,28 +1,45 @@
-from django.shortcuts import render
-from django.views.generic import TemplateView  # nuevo
-from django.http import HttpResponse
+from django.views.generic import TemplateView
 
 
-# Create your views here.
-def vista_pagina_inicio(request):
-    return HttpResponse('Pagina Inicio')
+class VistaPaginaInicio(TemplateView):
+    template_name = "inicio.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["habilidades"] = ["Python", "Django", "Git"]
+        contexto["mensaje"] = "GRACIAS por VISITAR mi sitio."
+        return contexto
 
 
-def vista_pagina_acercade(request):
-    contexto = {
-        "habilidades": ["Python", "Django", "Git"],
-        "mensaje": "GRACIAS por VISITAR mi sitio.",
-    }
-    return render(request, 'paginas/inicio.html', contexto)
+class VistaAcercaDe(TemplateView):
+    template_name = "acerca_de.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["nombre"] = "Ana"
+        contexto["edad"] = 20
+        return contexto
 
 
-def vista_pagina_acerca_de(request):
-    contexto = {
-        "nombre": "Ana",
-        "edad": 20,
-    }
-    return render(request, "acerca_de.html", contexto)
+class VistaProyectos(TemplateView):
+    template_name = "proyectos.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["proyectos"] = [
+            "Sistema de inventario web",
+            "API REST para tareas",
+            "Dashboard de monitoreo",
+        ]
+        return contexto
 
 
-def vista_pagina_saludo(request, nombre):
-    return HttpResponse(f"<h1>¡Hola, {nombre.capitalize()}!</h1>")
+class VistaCuadrado(TemplateView):
+    template_name = "cuadrado.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        numero = self.kwargs["numero"]
+        contexto["numero"] = numero
+        contexto["resultado"] = numero ** 2
+        return contexto

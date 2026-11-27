@@ -1,18 +1,21 @@
-<!-- templates/base.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <title>{% block titulo %}Mi sitio personal{% endblock titulo %}</title>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Sitio personal{% endblock titulo %}</title>
 </head>
 <body>
-  <header>
-    <a href="/">Inicio</a> |
-    <a href="/acerca-de/">Acerca de</a>
-  </header>
-  <main>
-    {% block contenido %}
-    {% endblock contenido %}
-  </main>
+    <header>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a> |
+            <a href="{% url 'acerca_de' %}">Acerca de</a> |
+            <a href="{% url 'proyectos' %}">Proyectos</a> |
+            <a href="{% url 'cuadrado' 7 %}">Cuadrado de 7</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        {% block contenido %}{% endblock contenido %}
+    </main>
 </body>
 </html>

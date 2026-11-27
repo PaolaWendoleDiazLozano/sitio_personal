@@ -11,9 +11,13 @@ class PruebasPaginaInicio(SimpleTestCase):
         respuesta = self.client.get(reverse("inicio"))
         self.assertEqual(respuesta.status_code, 200)
 
+    def test_plantilla_correcta(self):
+        respuesta = self.client.get(reverse("inicio"))
+        self.assertTemplateUsed(respuesta, "inicio.html")
+
     def test_contenido_plantilla(self):
         respuesta = self.client.get(reverse("inicio"))
-        self.assertContains(respuesta, "Pagina Inicio")
+        self.assertContains(respuesta, "Página de inicio")
 
 
 class PruebasPaginaAcercaDe(SimpleTestCase):
@@ -34,8 +38,31 @@ class PruebasPaginaAcercaDe(SimpleTestCase):
         self.assertContains(respuesta, "Hola mi nombre es Ana")
 
 
-class PruebasPaginaSaludo(SimpleTestCase):
-    def test_saludo_con_nombre(self):
-        respuesta = self.client.get(reverse("saludo", args=["luis"]))
+class PruebasPaginaProyectos(SimpleTestCase):
+    def test_url_existe_en_ubicacion_correcta(self):
+        respuesta = self.client.get("/proyectos/")
         self.assertEqual(respuesta.status_code, 200)
-        self.assertContains(respuesta, "¡Hola, Luis!")
+
+    def test_url_disponible_por_nombre(self):
+        respuesta = self.client.get(reverse("proyectos"))
+        self.assertEqual(respuesta.status_code, 200)
+
+    def test_plantilla_correcta(self):
+        respuesta = self.client.get(reverse("proyectos"))
+        self.assertTemplateUsed(respuesta, "proyectos.html")
+
+    def test_contenido_plantilla(self):
+        respuesta = self.client.get(reverse("proyectos"))
+        self.assertContains(respuesta, "Mis proyectos")
+
+
+class PruebasPaginaCuadrado(SimpleTestCase):
+    def test_cuadrado_numero_valido(self):
+        respuesta = self.client.get(reverse("cuadrado", args=[7]))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertTemplateUsed(respuesta, "cuadrado.html")
+        self.assertContains(respuesta, "49")
+
+    def test_cuadrado_texto_devuelve_404(self):
+        respuesta = self.client.get("/cuadrado/abc/")
+        self.assertEqual(respuesta.status_code, 404)
